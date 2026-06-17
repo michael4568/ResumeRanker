@@ -1,0 +1,5 @@
+The vibe check
+We genuinely believe culture-fit matters more at this stage than skills-fit. Skills are teachable; the rest mostly isn't.
+We work async-first and write a lot. If you find writing painful, you'll find this role painful.
+We disagree openly and decide quickly. If you find that style abrasive, you'll find this role abrasive.
+We move fast and break things, with the caveat that "things" are usually our internal assumptions, not user-facing systems. If you need a stable, mature codebase to be productive, you'll find this role unstable.
