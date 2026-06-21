@@ -1,101 +1,101 @@
 candidate_id,rank,score,reasoning
-CAND_0002025,1,0.99,"Highly recommended: Ira Dalal (5.9 YOE) is currently a Senior AI Engineer at Apple. They bring deep production experience in FAISS, NLP, Pinecone, showing a strong product-engineering shipper mindset."
-CAND_0046064,2,0.967026,"Exceptional match: Saanvi Naidu is a Senior NLP Engineer at Salesforce with 8.9 YOE. They have shipped search systems using Python, Pinecone, with strong hands-on skills supported by a 67.3 GitHub score."
-CAND_0044222,3,0.958942,"Highly recommended: Dev Shah (7.7 YOE) is currently a AI Engineer at PolicyBazaar. They bring deep production experience in Qdrant, NLP, showing a strong product-engineering shipper mindset."
-CAND_0011687,4,0.904133,"Top candidate: Shreya Tiwari has 7.8 YOE at Niramai deploying embeddings-based retrieval systems. Their skills in FAISS, PyTorch and a 76.3 GitHub score align perfectly with our founding team requirements."
-CAND_0081846,5,0.902422,"Highly recommended: Arjun Khanna (6.7 YOE) is currently a Lead AI Engineer at Razorpay. They bring deep production experience in Information Retrieval, PyTorch, Python, showing a strong product-engineering shipper mindset."
-CAND_0061257,6,0.843202,Top candidate: Advaith Pillai has 8.0 YOE at LinkedIn deploying embeddings-based retrieval systems. Their skills in Python and a 45.3 GitHub score align perfectly with our founding team requirements.
-CAND_0062247,7,0.840906,"Top candidate: Saanvi Trivedi has 7.3 YOE at Google deploying embeddings-based retrieval systems. Their skills in Pinecone, Qdrant, RAG and a 52.7 GitHub score align perfectly with our founding team requirements."
-CAND_0052682,8,0.836875,"Top candidate: Ira Mukherjee has 6.6 YOE at Aganitha deploying embeddings-based retrieval systems. Their skills in FAISS, PyTorch, LLMs and a 72.4 GitHub score align perfectly with our founding team requirements."
-CAND_0020350,9,0.825508,"Top candidate: Tanya Reddy has 5.8 YOE at Zoho deploying embeddings-based retrieval systems. Their skills in NLP, LoRA, LLMs and a -1.0 GitHub score align perfectly with our founding team requirements."
-CAND_0037980,10,0.823598,"Exceptional match: Reyansh Chowdary is a Senior Applied Scientist at Niramai with 9.0 YOE. They have shipped search systems using LoRA, PyTorch, NLP, with strong hands-on skills supported by a 30.8 GitHub score."
-CAND_0030780,11,0.810319,"Solid match: Anika Dutta is a AI Specialist at Verloop.io with 3.8 YOE and experience in LoRA, RAG. They are a good product engineer, though a minor concern is that their experience (3.8 YOE) is below our senior target."
-CAND_0036184,12,0.807354,"Good fit: Riya Chopra brings 6.0 YOE as a Recommendation Systems Engineer from CRED, matching key skills like FAISS, Pinecone, PyTorch. A minor gap is that their notice period requires a buy-out negotiation, which requires review."
-CAND_0037000,13,0.801093,"Solid match: Nikhil Mittal is a Search Engineer at Unacademy with 2.7 YOE and experience in FAISS, Pinecone. They are a good product engineer, though a minor concern is that their experience (2.7 YOE) is below our senior target."
-CAND_0075249,14,0.798947,"Solid match: Ishaan Arora is a Applied ML Engineer at Zomato with 6.2 YOE and experience in Pinecone. They are a good product engineer, though a minor concern is that their notice period is long (45 days)."
-CAND_0071974,15,0.798554,"Good fit: Sai Verma brings 7.8 YOE as a Senior AI Engineer from Netflix, matching key skills like LoRA, Pinecone, Information Retrieval. A minor gap is that their notice period is long (45 days), which requires review."
-CAND_0099806,16,0.788742,"Recommended: Pranav Subramanian (4.6 YOE) has shipped ML solutions at Mad Street Den utilizing LoRA, RAG, FAISS. They are a capable builder, though we need to consider that their experience (4.6 YOE) is below our senior target."
-CAND_0040117,17,0.787882,"Good fit: Aisha Sen brings 6.5 YOE as a Recommendation Systems Engineer from PhonePe, matching key skills like RAG, FAISS, LoRA. A minor gap is that their notice period requires a buy-out negotiation, which requires review."
-CAND_0094759,18,0.765037,"Good fit: Aditya Pillai brings 8.6 YOE as a Lead AI Engineer from Meta, matching key skills like Qdrant, NLP, FAISS. A minor gap is that their recruiter response rate (11%) is low, which requires review."
-CAND_0095528,19,0.750076,"Recommended: Amit Dalal (5.3 YOE) has shipped ML solutions at Netflix utilizing PyTorch, Qdrant, Python. They are a capable builder, though we need to consider that their notice period is long (45 days)."
-CAND_0030953,20,0.736946,"Solid match: Dhruv Hegde is a Search Engineer at Nykaa with 7.8 YOE and experience in Qdrant, Python, RAG. They are a good product engineer, though a minor concern is that their notice period is long (45 days)."
-CAND_0061655,21,0.732657,"Solid match: Mira Banerjee is a Machine Learning Engineer at Krutrim with 4.6 YOE and experience in Pinecone, PyTorch, Qdrant. They are a good product engineer, though a minor concern is that their experience (4.6 YOE) is below our senior target."
-CAND_0006567,22,0.730392,"Solid match: Aditya Subramanian is a Senior AI Engineer at Meta with 7.9 YOE and experience in NLP, Python. They are a good product engineer, though a minor concern is that their notice period is long (60 days)."
-CAND_0096172,23,0.730202,"Good fit: Meera Chowdary brings 5.2 YOE as a NLP Engineer from Krutrim, matching key skills like Python, RAG, Qdrant. A minor gap is that their notice period is long (45 days), which requires review."
-CAND_0030348,24,0.72456,"Recommended: Om Mishra (4.5 YOE) has shipped ML solutions at BYJU'S utilizing PyTorch, Python. They are a capable builder, though we need to consider that their experience (4.5 YOE) is below our senior target."
-CAND_0093912,25,0.716451,"Recommended: Advik Sethi (5.3 YOE) has shipped ML solutions at Razorpay utilizing Feature Engineering, SAP, CNN. They are a capable builder, though we need to consider that their notice period requires a buy-out negotiation."
-CAND_0055905,26,0.681523,"Good fit: Anika Rao brings 8.1 YOE as a Senior Machine Learning Engineer from Flipkart, matching key skills like Python, LLMs, Information Retrieval. A minor gap is that their notice period requires a buy-out negotiation, which requires review."
-CAND_0081086,27,0.676368,"Good fit: Tanvi Bose brings 5.2 YOE as a AI Specialist from Observe.AI, matching key skills like LLMs, Python. A minor gap is that their notice period is long (45 days), which requires review."
-CAND_0024620,28,0.670407,"Good fit: Avni Rao brings 5.9 YOE as a AI Engineer from PharmEasy, matching key skills like Information Retrieval, Python. A minor gap is that their notice period is long (45 days), which requires review."
-CAND_0030468,29,0.669133,"Good fit: Pooja Bose brings 5.4 YOE as a Senior Applied Scientist from Swiggy, matching key skills like Information Retrieval Systems, Content Matching, Text Encoders. A minor gap is that their notice period is long (45 days), which requires review."
-CAND_0046132,30,0.665445,"Solid match: Ishaan Pillai is a AI Research Engineer at Verloop.io with 4.3 YOE and experience in Information Retrieval, PyTorch. They are a good product engineer, though a minor concern is that their experience (4.3 YOE) is below our senior target."
-CAND_0066999,31,0.658942,"Solid match: Riya Dalal is a Recommendation Systems Engineer at Microsoft with 5.9 YOE and experience in FAISS, LLMs, Pinecone. They are a good product engineer, though a minor concern is that their notice period requires a buy-out negotiation."
-CAND_0031842,32,0.658403,"Solid match: Dev Trivedi is a AI Specialist at Ola with 3.5 YOE and experience in LLMs, Information Retrieval. They are a good product engineer, though a minor concern is that their experience (3.5 YOE) is below our senior target."
-CAND_0035879,33,0.654796,"Recommended: Pari Patel (4.5 YOE) has shipped ML solutions at Krutrim utilizing Pinecone, Python. They are a capable builder, though we need to consider that their experience (4.5 YOE) is below our senior target."
-CAND_0030031,34,0.654377,"Good fit: Anil Joshi brings 5.7 YOE as a AI Engineer from Microsoft, matching key skills like Information Retrieval, PyTorch, Python. A minor gap is that their GitHub activity score (32.4) is low, which requires review."
-CAND_0009837,35,0.637786,"Solid match: Sneha Joshi is a Senior Data Scientist at Rephrase.ai with 4.3 YOE and experience in PyTorch, Python, FAISS. They are a good product engineer, though a minor concern is that their experience (4.3 YOE) is below our senior target."
-CAND_0009236,36,0.632,"Recommended: Rajesh Arora (6.3 YOE) has shipped ML solutions at Vedantu utilizing Pinecone, LoRA. They are a capable builder, though we need to consider that their notice period is long (120 days)."
-CAND_0080766,37,0.631524,"Recommended: Kiara Mittal (8.8 YOE) has shipped ML solutions at Salesforce utilizing LoRA, Python. They are a capable builder, though we need to consider that their GitHub activity score (32.9) is low."
-CAND_0071939,38,0.631304,"Recommended: Jay Nair (6.4 YOE) has shipped ML solutions at Krutrim utilizing NLP, Qdrant. They are a capable builder, though we need to consider that their notice period requires a buy-out negotiation."
-CAND_0079387,39,0.621378,"Solid match: Sneha Arora is a AI Engineer at Microsoft with 6.9 YOE and experience in Python, LoRA. They are a good product engineer, though a minor concern is that their notice period requires a buy-out negotiation."
-CAND_0065052,40,0.615997,"Solid match: Myra Trivedi is a AI Specialist at Sarvam AI with 4.6 YOE and experience in FAISS. They are a good product engineer, though a minor concern is that their experience (4.6 YOE) is below our senior target."
-CAND_0008295,41,0.611042,"Recommended: Om Mehta (6.5 YOE) has shipped ML solutions at Razorpay utilizing Python. They are a capable builder, though we need to consider that their notice period is long (45 days)."
-CAND_0020708,42,0.605524,"Good fit: Kiara Patel brings 4.2 YOE as a Search Engineer from PolicyBazaar, matching key skills like NLP, Python, LLMs. A minor gap is that their experience (4.2 YOE) is below our senior target, which requires review."
-CAND_0048219,43,0.604791,"Recommended: Aadhya Chopra (5.4 YOE) has shipped ML solutions at Yellow.ai utilizing Python, PyTorch, Qdrant. They are a capable builder, though we need to consider that their recruiter response rate (26%) is low."
-CAND_0043637,44,0.598634,"Good fit: Ela Menon brings 5.5 YOE as a Junior ML Engineer from Rephrase.ai, matching key skills like PyTorch. A minor gap is that their notice period is long (45 days), which requires review."
-CAND_0065786,45,0.5982,"Recommended: Advaith Pandey (4.9 YOE) has shipped ML solutions at Swiggy utilizing LoRA, Pinecone, Qdrant. They are a capable builder, though we need to consider that their experience (4.9 YOE) is below our senior target."
-CAND_0070485,46,0.59673,"Solid match: Krishna Rao is a Search Engineer at Saarthi.ai with 6.4 YOE and experience in FAISS, Information Retrieval. They are a good product engineer, though a minor concern is that their notice period is long (120 days)."
-CAND_0082913,47,0.592619,"Solid match: Advaith Sethi is a Senior Software Engineer (ML) at InMobi with 5.5 YOE and experience in FAISS, LoRA, LLMs. They are a good product engineer, though a minor concern is that their notice period is long (45 days)."
-CAND_0021706,48,0.591428,"Recommended: Avni Kumar (6.2 YOE) has shipped ML solutions at TCS utilizing NLP, Information Retrieval. They are a capable builder, though we need to consider that their notice period is long (45 days)."
-CAND_0018499,49,0.589831,"Recommended: Aarav Trivedi (7.2 YOE) has shipped ML solutions at Zomato utilizing Pinecone, Information Retrieval, RAG. They are a capable builder, though we need to consider that their notice period requires a buy-out negotiation."
-CAND_0018013,50,0.57278,"Recommended: Aadhya Subramanian (6.7 YOE) has shipped ML solutions at Sarvam AI utilizing PyTorch. They are a capable builder, though we need to consider that their notice period is long (90 days)."
-CAND_0008425,51,0.570352,"Weak fit: Myra Krishnan is a Senior NLP Engineer with 7.8 YOE. While they have worked with Qdrant, NLP, Python, their profile displays concerns as their notice period is long (90 days), making them less suitable."
-CAND_0007411,52,0.568353,"Marginal alignment: Rahul Bansal has 8.0 YOE at Amazon. Although they list PyTorch, Information Retrieval, Pinecone, they are down-ranked because their recruiter response rate (12%) is low and they lack deep search credentials."
-CAND_0068081,53,0.568138,"Weak fit: Dhruv Sethi is a Computer Vision Engineer with 6.2 YOE. While they have worked with Pinecone, Python, PyTorch, their profile displays concerns as their notice period is long (60 days), making them less suitable."
-CAND_0053695,54,0.567981,"Weak fit: Sanjay Sharma is a Recommendation Systems Engineer with 5.8 YOE. While they have worked with Pinecone, their profile displays concerns as their notice period requires a buy-out negotiation, making them less suitable."
-CAND_0096104,55,0.561356,"Weak fit: Ritu Shetty is a AI Specialist with 7.0 YOE. While they have worked with Pinecone, their profile displays concerns as their recruiter response rate (33%) is low, making them less suitable."
-CAND_0088025,56,0.557939,"Weak fit: Amit Arora is a Staff Machine Learning Engineer with 8.6 YOE. While they have worked with Pinecone, LLMs, RAG, their profile displays concerns as their notice period is long (90 days), making them less suitable."
-CAND_0087630,57,0.54834,"Marginal alignment: Aisha Rao has 7.2 YOE at Vedantu. Although they list NLP, they are down-ranked because their GitHub activity score (23.2) is low and they lack deep search credentials."
-CAND_0039521,58,0.548138,"Weak fit: Kiara Krishnan is a Search Engineer with 3.0 YOE. While they have worked with RAG, Qdrant, PyTorch, their profile displays concerns as their experience (3.0 YOE) is below our senior target, making them less suitable."
-CAND_0070653,59,0.546951,"Marginal alignment: Meera Khanna has 5.0 YOE at Dream11. Although they list FAISS, PyTorch, Python, they are down-ranked because their recruiter response rate (36%) is low and they lack deep search credentials."
-CAND_0010257,60,0.542962,"Lower priority: Ira Shetty (6.5 YOE) at Google lists skills in Python, Qdrant, but their profile shows significant gaps, particularly that their notice period is long (120 days)."
-CAND_0058146,61,0.542864,"Lower priority: Rahul Arora (5.1 YOE) at PolicyBazaar lists skills in Information Retrieval, LLMs, Qdrant, but their profile shows significant gaps, particularly that their notice period is long (45 days)."
-CAND_0037944,62,0.538061,"Lower priority: Suresh Singh (4.9 YOE) at Vedantu lists skills in Python, NLP, LLMs, but their profile shows significant gaps, particularly that their experience (4.9 YOE) is below our senior target."
-CAND_0030827,63,0.535943,"Weak fit: Vivaan Kumar is a Senior Data Scientist with 5.4 YOE. While they have worked with NLP, FAISS, Qdrant, their profile displays concerns as their notice period is long (120 days), making them less suitable."
-CAND_0052706,64,0.535473,"Lower priority: Ira Krishnan (5.1 YOE) at Swiggy lists skills in Pinecone, LoRA, Information Retrieval, but their profile shows significant gaps, particularly that their notice period is long (60 days)."
-CAND_0094056,65,0.530982,"Marginal alignment: Diya Pillai has 5.9 YOE at Rephrase.ai. Although they list Pinecone, they are down-ranked because their notice period is long (120 days) and they lack deep search credentials."
-CAND_0098952,66,0.5294,"Marginal alignment: Dev Sethi has 5.5 YOE at CRED. Although they list NLP, Python, they are down-ranked because their notice period is long (45 days) and they lack deep search credentials."
-CAND_0061244,67,0.520015,"Weak fit: Nisha Nair is a Computer Vision Engineer with 6.2 YOE. While they have worked with Qdrant, LLMs, their profile displays concerns as their notice period is long (90 days), making them less suitable."
-CAND_0060257,68,0.519961,"Weak fit: Sai Chowdary is a AI Specialist with 5.8 YOE. While they have worked with Recommendation Systems, Diffusion Models, BigQuery, their profile displays concerns as their notice period is long (60 days), making them less suitable."
-CAND_0003977,69,0.519095,"Weak fit: Anjali Patel is a Recommendation Systems Engineer with 4.6 YOE. While they have worked with NLP, PyTorch, Python, their profile displays concerns as their experience (4.6 YOE) is below our senior target, making them less suitable."
-CAND_0044855,70,0.513564,"Marginal alignment: Kavya Joshi has 6.6 YOE at Flipkart. Although they list Information Retrieval, Pinecone, NLP, they are down-ranked because their notice period is long (60 days) and they lack deep search credentials."
-CAND_0079064,71,0.509276,"Marginal alignment: Sai Saxena has 5.2 YOE at Niramai. Although they list NLP, Pinecone, they are down-ranked because their notice period is long (120 days) and they lack deep search credentials."
-CAND_0040887,72,0.509024,"Weak fit: Meera Kumar is a Machine Learning Engineer with 4.7 YOE. While they have worked with FAISS, LoRA, Python, their profile displays concerns as their experience (4.7 YOE) is below our senior target, making them less suitable."
-CAND_0045250,73,0.508843,"Weak fit: Priya Pandey is a Applied ML Engineer with 6.6 YOE. While they have worked with LoRA, NLP, LLMs, their profile displays concerns as their notice period requires a buy-out negotiation, making them less suitable."
-CAND_0086022,74,0.502136,"Weak fit: Dhruv Naidu is a Senior Applied Scientist with 5.3 YOE. While they have worked with Pinecone, PyTorch, NLP, their profile displays concerns as their recruiter response rate (55%) is low, making them less suitable."
-CAND_0076904,75,0.495814,"Marginal alignment: Jay Trivedi has 4.2 YOE at Nykaa. Although they list NLP, Information Retrieval, LLMs, they are down-ranked because their experience (4.2 YOE) is below our senior target and they lack deep search credentials."
-CAND_0077337,76,0.489221,"Marginal alignment: Aarav Agarwal has 7.0 YOE at Paytm. Although they list Pinecone, Information Retrieval, LLMs, they are down-ranked because their notice period is long (60 days) and they lack deep search credentials."
-CAND_0094165,77,0.48723,"Lower priority: Siya Arora (5.8 YOE) at PhonePe lists skills in Pinecone, but their profile shows significant gaps, particularly that their notice period is long (90 days)."
-CAND_0051593,78,0.48608,"Marginal alignment: Rahul Pillai has 3.7 YOE at Zomato. Although they list PyTorch, FAISS, RAG, they are down-ranked because their experience (3.7 YOE) is below our senior target and they lack deep search credentials."
-CAND_0093547,79,0.485751,"Marginal alignment: Arnav Ghosh has 2.9 YOE at PhonePe. Although they list LLMs, RAG, Python, they are down-ranked because their experience (2.9 YOE) is below our senior target and they lack deep search credentials."
-CAND_0028793,80,0.471943,"Lower priority: Myra Dutta (7.2 YOE) at Google lists skills in LoRA, Information Retrieval, PyTorch, but their profile shows significant gaps, particularly that their notice period is long (120 days)."
-CAND_0060072,81,0.471337,"Marginal alignment: Anil Mishra has 5.7 YOE at Amazon. Although they list PyTorch, Qdrant, Pinecone, they are down-ranked because their notice period is long (90 days) and they lack deep search credentials."
-CAND_0091229,82,0.469948,"Lower priority: Amit Krishnan (7.0 YOE) at Niramai lists skills in FAISS, Qdrant, but their profile shows significant gaps, particularly that their notice period is long (60 days)."
-CAND_0027801,83,0.467561,"Lower priority: Anil Mittal (7.4 YOE) at InMobi lists skills in FAISS, but their profile shows significant gaps, particularly that their notice period is long (120 days)."
-CAND_0008239,84,0.466833,"Lower priority: Advik Iyer (4.0 YOE) at Apple lists skills in Python, PyTorch, FAISS, but their profile shows significant gaps, particularly that their experience (4.0 YOE) is below our senior target."
-CAND_0093193,85,0.463029,"Weak fit: Aarohi Bose is a Senior Machine Learning Engineer with 7.9 YOE. While they have worked with Qdrant, their profile displays concerns as their notice period is long (45 days), making them less suitable."
-CAND_0037566,86,0.462627,"Lower priority: Ritu Nair (6.9 YOE) at LinkedIn lists skills in Pinecone, NLP, LoRA, but their profile shows significant gaps, particularly that their recruiter response rate (50%) is low."
-CAND_0074024,87,0.456267,"Weak fit: Shreya Singh is a AI Specialist with 3.9 YOE. While they have worked with RAG, NLP, their profile displays concerns as their experience (3.9 YOE) is below our senior target, making them less suitable."
-CAND_0066884,88,0.455838,"Marginal alignment: Krishna Menon has 5.5 YOE at Yellow.ai. Although they list LoRA, they are down-ranked because their notice period is long (45 days) and they lack deep search credentials."
-CAND_0027691,89,0.453951,"Weak fit: Ayaan Goyal is a NLP Engineer with 6.5 YOE. While they have worked with LoRA, Python, their profile displays concerns as their notice period requires a buy-out negotiation, making them less suitable."
-CAND_0019200,90,0.453043,"Weak fit: Tanvi Singh is a AI Research Engineer with 7.0 YOE. While they have worked with FAISS, their profile displays concerns as their notice period is long (90 days), making them less suitable."
-CAND_0007009,91,0.448846,"Marginal alignment: Anika Pillai has 7.9 YOE at Wysa. Although they list Python, LoRA, LLMs, they are down-ranked because their notice period requires a buy-out negotiation and they lack deep search credentials."
-CAND_0098624,92,0.444622,"Lower priority: Sai Banerjee (6.3 YOE) at CRED lists skills in Qdrant, but their profile shows significant gaps, particularly that their notice period is long (60 days)."
-CAND_0071087,93,0.44427,"Weak fit: Sunil Dalal is a Senior Software Engineer (ML) with 5.3 YOE. While they have worked with LLMs, FAISS, their profile displays concerns as their notice period is long (60 days), making them less suitable."
-CAND_0052328,94,0.442839,"Marginal alignment: Vikram Banerjee has 6.5 YOE at Amazon. Although they list LoRA, Python, they are down-ranked because their notice period requires a buy-out negotiation and they lack deep search credentials."
-CAND_0007567,95,0.438636,"Marginal alignment: Ved Goyal has 6.1 YOE at Niramai. Although they list NLP, LLMs, FAISS, they are down-ranked because their notice period is long (60 days) and they lack deep search credentials."
-CAND_0054123,96,0.433001,"Weak fit: Tanvi Banerjee is a Applied ML Engineer with 4.7 YOE. While they have worked with Python, Qdrant, LLMs, their profile displays concerns as their experience (4.7 YOE) is below our senior target, making them less suitable."
-CAND_0077956,97,0.427716,"Marginal alignment: Jay Arora has 6.4 YOE at Niramai. Although they list LLMs, they are down-ranked because their notice period is long (120 days) and they lack deep search credentials."
-CAND_0054059,98,0.422512,"Marginal alignment: Kiara Patel has 3.3 YOE at InMobi. Although they list Pinecone, RAG, they are down-ranked because their experience (3.3 YOE) is below our senior target and they lack deep search credentials."
-CAND_0062413,99,0.419361,"Weak fit: Pari Joshi is a AI Research Engineer with 6.6 YOE. While they have worked with Pinecone, their profile displays concerns as their notice period is long (60 days), making them less suitable."
-CAND_0077343,100,0.4,"Lower priority: Ananya Sen (6.2 YOE) at Krutrim lists skills in Elasticsearch, CNN, Prompt Engineering, but their profile shows significant gaps, particularly that their notice period is long (90 days)."
+CAND_0008295,1,0.99,
+CAND_0002025,2,0.972969,
+CAND_0077337,3,0.951315,
+CAND_0081846,4,0.950371,
+CAND_0024990,5,0.948796,
+CAND_0005260,6,0.923356,
+CAND_0046064,7,0.913413,
+CAND_0054829,8,0.890228,
+CAND_0096104,9,0.880182,
+CAND_0066035,10,0.872732,
+CAND_0043381,11,0.851569,
+CAND_0011687,12,0.850744,
+CAND_0008628,13,0.838419,
+CAND_0020708,14,0.82529,
+CAND_0049978,15,0.816764,
+CAND_0005191,16,0.812046,
+CAND_0073007,17,0.791309,
+CAND_0046793,18,0.787961,
+CAND_0030780,19,0.776322,
+CAND_0001151,20,0.770396,
+CAND_0017918,21,0.764187,
+CAND_0043450,22,0.76332,
+CAND_0065786,23,0.756892,
+CAND_0055905,24,0.721727,
+CAND_0027691,25,0.700478,
+CAND_0079387,26,0.696938,
+CAND_0093547,27,0.68604,
+CAND_0035764,28,0.679128,
+CAND_0083637,29,0.662028,
+CAND_0062561,30,0.661288,
+CAND_0035879,31,0.651961,
+CAND_0052431,32,0.650452,
+CAND_0014063,33,0.649548,
+CAND_0022415,34,0.645945,
+CAND_0018499,35,0.639928,
+CAND_0060257,36,0.639059,
+CAND_0043829,37,0.634291,
+CAND_0049771,38,0.625981,
+CAND_0009236,39,0.62494,
+CAND_0033911,40,0.617193,
+CAND_0058152,41,0.616528,
+CAND_0024170,42,0.613005,
+CAND_0073504,43,0.607514,
+CAND_0013393,44,0.592047,
+CAND_0051466,45,0.584813,
+CAND_0060315,46,0.57744,
+CAND_0008425,47,0.574281,
+CAND_0065052,48,0.571798,
+CAND_0097176,49,0.570442,
+CAND_0098454,50,0.566381,
+CAND_0088025,51,0.560009,
+CAND_0070930,52,0.558063,
+CAND_0006538,53,0.557617,
+CAND_0022720,54,0.55333,
+CAND_0052706,55,0.552221,
+CAND_0068892,56,0.539665,
+CAND_0087744,57,0.53906,
+CAND_0030953,58,0.534658,
+CAND_0018653,59,0.533058,
+CAND_0038949,60,0.530028,
+CAND_0003557,61,0.526802,
+CAND_0070544,62,0.525375,
+CAND_0041610,63,0.522985,
+CAND_0071974,64,0.508764,
+CAND_0003575,65,0.506244,
+CAND_0061696,66,0.504212,
+CAND_0085851,67,0.496918,
+CAND_0048375,68,0.494854,
+CAND_0054100,69,0.492992,
+CAND_0046108,70,0.488843,
+CAND_0091899,71,0.481032,
+CAND_0054318,72,0.47632,
+CAND_0066791,73,0.46745,
+CAND_0009505,74,0.465836,
+CAND_0021410,75,0.46514,
+CAND_0007596,76,0.461433,
+CAND_0029336,77,0.461358,
+CAND_0000273,78,0.456778,
+CAND_0011327,79,0.449624,
+CAND_0044222,80,0.449309,
+CAND_0050454,81,0.44856,
+CAND_0037000,82,0.447948,
+CAND_0035315,83,0.441482,
+CAND_0093912,84,0.441301,
+CAND_0032089,85,0.435348,
+CAND_0091254,86,0.432775,
+CAND_0070525,87,0.431652,
+CAND_0069638,88,0.430141,
+CAND_0065277,89,0.424964,
+CAND_0045475,90,0.424775,
+CAND_0003609,91,0.424037,
+CAND_0081686,92,0.422553,
+CAND_0058426,93,0.419305,
+CAND_0098780,94,0.417706,
+CAND_0024549,95,0.416644,
+CAND_0046525,96,0.408889,
+CAND_0024620,97,0.407169,
+CAND_0066999,98,0.405876,
+CAND_0043676,99,0.401305,
+CAND_0025640,100,0.4,

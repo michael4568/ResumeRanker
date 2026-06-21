@@ -1,12 +1,14 @@
-# PDFs - not for repo
-Executive Summary (2).pdf
-Revised Pipeline Architecture.pdf
-
-# Word Docs - not for repo
-Document from Rashad Alam.docx
-
-# Large generated LTR datasets
-candidate_features.csv
+# PDFs and Word Docs - not for repo
+*.pdf
+*.docx
 
 # Large pre-computed embeddings and FAISS index artifacts
 artifact/
+
+# Scratch folder and temp scripts
+scratch/
+
+# Python compiler caches
+__pycache__/
+*.pyc
+
