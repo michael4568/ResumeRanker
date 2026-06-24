@@ -41,7 +41,7 @@ def load_model(model_name: str):
     print(f"[INFO] Loading model: {model_name} ...")
     t0 = time.time()
     model = SentenceTransformer(model_name)
-    print(f"[INFO] Model loaded in {time.time() - t0:.1f}s  (dim={model.get_sentence_embedding_dimension()})")
+    print(f"[INFO] Model loaded in {time.time() - t0:.1f}s  (dim={model.get_embedding_dimension()})")
     return model
 
 def encode_chunks(model, chunks: list[dict]) -> np.ndarray:
