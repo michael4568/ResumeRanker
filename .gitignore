@@ -1,10 +1,22 @@
-# PDFs and Word Docs - not for repo
-*.pdf
-*.docx
-README.md
-improvements_summary.md
+# Datasets and Outputs
+data/
+outputs/
+*.parquet
+*.jsonl
 
-# Large pre-computed embeddings and FAISS index artifacts
+# Documents and Helping Files
+*.docx
+*.pdf
+*.txt
+*.md
+!README.md
+parsed_outputs/
+signal_threshold_analysis.md
+submission.csv
+submission_spec.docx
+Revised Pipeline Architecture - Formatted.docx
+
+# Large pre-computed artifacts
 artifact/
 
 # Scratch folder and temp scripts
@@ -13,3 +25,4 @@ scratch/
 # Python compiler caches
 __pycache__/
 *.pyc
+.pytest_cache/

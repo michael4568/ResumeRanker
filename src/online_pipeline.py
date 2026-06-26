@@ -59,9 +59,16 @@ def main():
     except Exception as e:
         print(f'[ERROR] Stage 3 Cross-Encoder re-ranking failed: {e}', file=sys.stderr)
         sys.exit(1)
-    print('\n--- [STAGE 4] Matching Reason Generation (SKIPPED) ---')
-    reasonings = {}
-    t_reasoning = 0.0
+    print('\n--- [STAGE 4] Factual Reason Generation ---')
+    try:
+        t0 = time.time()
+        top_100_ids = [cid for cid, _, _, _ in final_rankings[:100]]
+        reasonings = generate_reasonings(top_100_ids)
+        t_reasoning = time.time() - t0
+    except Exception as e:
+        print(f'[WARN] Stage 4 reasoning generation failed: {e}. Continuing without reasoning.')
+        reasonings = {}
+        t_reasoning = 0.0
     print('\n--- [STAGE 5] Saving Final Ranked Output ---')
     try:
         t0 = time.time()
