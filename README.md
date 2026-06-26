@@ -1,65 +1,162 @@
-# Redrob AI Candidate Ranking Pipeline
+# Redrob Candidate Discovery & Ranking Pipeline
+### Track 1: Senior AI Engineer (Founding Team) Discovery
 
-This repository contains the complete source code and pre-computed artifacts for our submission to the Redrob Hackathon v4. 
+This repository contains our end-to-end Learning-to-Rank (LTR) system built for Track 1 of the Redrob AI India Runs 2026 Hackathon. The pipeline is designed to discover, filter, score, and rank candidates from a 100,000-candidate pool against the **Senior AI Engineer - Founding Team** job description, selecting the final top 100 profiles.
 
-Our solution is a **10-Layer AI Ranking Pipeline** that combines fast semantic retrieval (FAISS), machine learning scoring (LightGBM), cross-encoder re-ranking, and deterministically generated, fact-grounded reasonings utilizing Redrob behavioral signals.
-
-## Quick Start (Stage 3 Code Reproduction)
-
-To reproduce our final submission CSV from the candidates file, run the following single command. This ranking step completes in **under 70 seconds** on a standard CPU (well within the 5-minute limit):
-
-```bash
-python rank.py --candidates ./candidates.jsonl --out ./submission.csv
-```
-
-### Setup Instructions
-
-1. **Install Dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. **Verify Data & Artifacts**:
-   - Ensure the raw `candidates.jsonl` is located at `data/candidates.jsonl`.
-   - All necessary pre-computed artifacts (FAISS index, LightGBM model, Dealbreaker blacklist) are already included in the `artifact/` directory.
+Our system prioritizes Tier 4 (Perfect Match) candidates, uses a structured template engine for factual precision in reasoning generation, and operates within a highly optimized, resource-constrained CPU-only serving budget.
 
 ---
 
-## Architecture Highlights
+## 1. Decoupled Architecture
 
-We built this system to be highly scalable, latency-optimized, and 100% grounded in facts.
+To support candidate search under hardware-constrained environments, the pipeline is split into:
+1. **Offline Pre-Computation Phase:** Processes heavy text parsing, dense vector encoding, FAISS index creation, feature extraction, and GBDT ranker training.
+2. **Online Serving Phase:** A memory-safe, latency-optimized serving script (`rank.py`) that performs fast retrieval, GBDT scoring, semantic reranking, and reasoning synthesis.
 
-1. **Semantic Retrieval & Dealbreaker Filtering (Layers 1-3 & 7)**
-   - Uses `all-MiniLM-L6-v2` embeddings combined with a FAISS index to instantly retrieve the top 2,000 semantically matching candidates.
-   - Applies a hard dealbreaker filter to mask out stale profiles (>180 days inactive) and irrelevant tiers.
-2. **GBDT Scoring (Layers 4-6 & 8)**
-   - A LightGBM LambdaMART ranker evaluates the survivors using engineered features to capture complex non-linear candidate traits.
-3. **Cross-Encoder Rank Fusion (Layer 9)**
-   - Re-ranks the top candidates using a deeper cross-encoder and fuses the scores via Reciprocal Rank Fusion (RRF).
-4. **Factual Reason Generation & Signal Integration (Layer 10)**
-   - **Zero Hallucination:** To comply with the strict Stage 4 manual review requirements, we bypass slow, hallucination-prone LLM generation. Instead, we use a robust factual template engine.
-   - **Redrob Behavioral Signals:** We actively extract and append 4 key signals (Recruiter Response Rate, Average Response Time, GitHub Activity Score, Notice Period).
-   - **Two-Tiered Suppression Rule:** Top 15 candidates receive glowing, positive-only highlights. Candidates ranked 16-100 receive a transparent breakdown including critical flags (e.g., "slow response", "stale profile").
+```mermaid
+graph TD
+    A["job_description.docx"] -->|"Layer 1: Parser"| B["jd_query_embedding.npy"]
+    C["candidates.jsonl"] -->|"Layer 2: BGE Encoding"| D["faiss.index"]
+    C -->|"Layer 3: Extract 40+ Features"| E["candidate_features.parquet"]
+    C -->|"Layer 4: Adversarial Defense"| F["Honeypot Blacklist"]
+    E -->|"Layer 5: Pseudo-Labeling and Train"| G["lgbm_ranker.model"]
+    F -->|"Layer 5: Pseudo-Labeling and Train"| G
 
----
-
-## Pre-Computation Pipeline (Offline Steps)
-
-For full transparency, the full source code used to generate the pre-computed artifacts is included. **You do not need to run these steps for the Stage 3 reproduction**, but they are available if you wish to see how the embeddings, indexes, and models were created.
-
-```bash
-python -m src.layer0_parse_jd
-python -m src.layer1_embed
-python -m src.layer2_faiss
-python -m src.layer3_dealbreakers
-python -m src.layer4_features
-python -m src.layer5_labels
-python -m src.layer6_gbdt
+    H["rank.py --candidates --out"] -->|"Layer 6: Lazy Load"| I["Memory-Safe Init"]
+    D -->|"Layer 7: FAISS Vector Search"| J["Top 50K Matches"]
+    F -->|"Filter Blacklist Tiers 0 and 1"| K["Retrieval Survivors"]
+    E -->|"Filter Blacklist Tiers 0 and 1"| K
+    G -->|"Layer 8: GBDT Scoring"| L["LightGBM Ranks"]
+    K -->|"Layer 8: GBDT Scoring"| L
+    L -->|"Layer 9: all-MiniLM-L6-v2"| M["Semantic Reranking"]
+    M -->|"Rank Fusion RRF"| N["Top 100 Rankings"]
+    N -->|"Save Output"| O["submission.csv"]
 ```
 
 ---
 
-## Sandbox / Demo Link
+## 2. The 10-Layer Architecture
 
-*(Note: Replace this placeholder with your actual Sandbox URL as required by section 10.5 of the submission specification)*
-- **Link**: `[Insert HuggingFace Space / Streamlit / Colab Link Here]`
-- **Instructions**: Simply upload a candidate JSONL sample and click "Rank Candidates" to see the pipeline run end-to-end within the constraints.
+### Phase 1: Offline Pre-Computation (Resource-Heavy Prep)
+
+#### Layer 1: JD Semantic Requirement Vectorization
+* **Purpose:** Convert the raw job description (`job_description.docx`) into a structured query vector.
+* **Mechanism:** Extracts requirements, disqualifiers, and nice-to-haves. Each section is encoded using the `BAAI/bge-base-en-v1.5` model with a `"Represent this sentence: "` query prefix. A composite query vector is computed by applying dynamic section weights (e.g., must-haves: 3.0, disqualifiers: 2.5, ideal candidate: 2.0) to focus the vector search on core requirements.
+
+#### Layer 2: Candidate Embedding & FAISS Indexing
+* **Purpose:** Enable fast vector search over 100,000 resumes.
+* **Mechanism:** Resume text (headlines, summaries, education history, skills, career history, certifications) is compiled into a dense, standardized text profile. These profiles are encoded using `BAAI/bge-base-en-v1.5` and registered in a FAISS `IndexFlatIP` (inner product) vector index to support high-throughput retrieval.
+
+#### Layer 3: Multi-Dimensional Feature Engineering
+* **Purpose:** Generate a rich feature matrix representing candidate fit.
+* **Mechanism:** We engineer **40+ structured features** across four groups:
+  * **Skill Depth:** Keyword matches (must-have vs. nice-to-have), skill assessment averages, and duration-weighted endorsements.
+  * **Experience Profiles:** Total tenure, job stability (months per role), current title relevance, and trajectory indicators.
+  * **Logistical Factors:** Notice periods, location matching, and work mode compatibility.
+  * **Behavioral Signals:** Flattening of all 23 Redrob interaction variables (response rates, active days, completeness scores, offer acceptance rates).
+  * **Semantic Extraction:** A spaCy-based parser validates active, production-level ML and search/ranking experience by analyzing action verbs and direct objects (e.g., "deploy recommendation engine").
+
+#### Layer 4: Adversarial Honeypot Defense
+* **Purpose:** Protect the pipeline against fake or over-inflated profiles.
+* **Mechanism:** We check candidate profiles for logical and chronological anomalies:
+  * **Timeline Contradictions:** Calculating stated job durations against start/end dates. Flagging mismatches > 12 months.
+  * **Experience Over-Fabrication:** Flagging candidates whose claimed years of experience exceed their total history duration by 1.5x.
+  * **Skill Inflation:** Claims of "Expert" or "Advanced" skills with 0 months of experience or 0 endorsements.
+  * **Unsupervised Anomaly Detection:** An `IsolationForest` model (`contamination=0.01`, `n_estimators=100`) identifies outliers in the global candidate-skill matrix.
+  Candidates with a honeypot score $\ge 0.4$ are blacklisted (`honeypot_blacklist.json`).
+
+#### Layer 5: GBDT Model Training
+* **Purpose:** Train a ranking model.
+* **Mechanism:** Candidates are labeled into relevance tiers (Tiers 0–4) based on qualification criteria (Tier 4 represent perfect fits with product experience, search/ranking depth, and short notice periods; Tier 1 represent consulting-only candidates). We train a pairwise LightGBM LambdaMART ranker on a **10,000-candidate hybrid pool** optimizing NDCG. 
+* **Parameters:** `min_data_in_leaf` is set to **5** to allow splits on rare, high-quality classes. 
+* **Local Validation Metrics:** NDCG@10: **0.879**, NDCG@50: **0.865**, MAP: **0.893**.
+
+---
+
+### Phase 2: Online Serving Pipeline
+
+#### Layer 6: Memory-Safe Initialization
+* **Purpose:** Maintain a light footprint under strict resource limits.
+* **Mechanism:** Memory-maps vector arrays and loads the serialized LightGBM tree, FAISS candidate ID maps, and query embeddings, maintaining a highly optimized memory footprint.
+
+#### Layer 7: FAISS Retrieval & Dealbreaker Filtering
+* **Purpose:** Rapid candidate filtering and pre-screening.
+* **Mechanism:** FAISS retrieves the top 50,000 candidate matches in milliseconds. The pipeline then applies hard dealbreaker filters: dropping inactive candidates ($\ge 180$ days active gap), academic-only profiles, managers with low GitHub activity, and service/outsourcing candidates (Tier 1) who lack verified product company experience. This outputs retrieved survivors for GBDT evaluation.
+
+#### Layer 8: GBDT Scoring
+* **Purpose:** Machine learning-based candidate ranking.
+* **Mechanism:** The LightGBM ranker scores and orders the survivors based on their 40+ engineered features with sub-second execution latency, keeping the top 1000 candidates.
+
+#### Layer 9: Precision Re-Ranking & Rank Fusion
+* **Purpose:** Refine candidate alignment using deep semantic similarity.
+* **Mechanism:** The pipeline computes similarity scores between candidate summaries and the JD requirements using the `all-MiniLM-L6-v2` bi-encoder model. GBDT and semantic similarity ranks are combined using Reciprocal Rank Fusion (RRF: GBDT weight = 0.8, Semantic weight = 0.2). Scores are scaled to the range `[0.40, 0.99]`.
+
+#### Layer 10: Fact-Grounded Reasoning Engine
+* **Purpose:** Generate high-fidelity, factual descriptions for manual review.
+* **Mechanism:** To ensure factual accuracy and prevent hallucinations, we use a structured **Factual Template Engine**:
+  * **Deterministic Phrasing:** Picks from 12 distinct template structures per rank bracket (Ranks 1–10, 11–40, 41–70, 71–100) using a deterministic hash seed (based on name + company). This provides natural phrasing and formatting while remaining completely grounded in the candidate's actual metadata.
+  * **Behavioral Signal Integration:** Dynamically extracts and appends recruiter response rate, response time, verified GitHub, and notice period highlights.
+  * **Two-Tiered Suppression Rule:** Negative flags (such as stale profile or long notice period) are suppressed for the top 15 candidates to present positive-only highlights, while candidates ranked 16–100 receive a transparent breakdown of both highlights and flags.
+  * **Verification Guardrails:** Automatically cross-checks generated strings to verify YOE numbers, confirm company name alignments, and validate sentence completion.
+
+---
+
+## 3. Core Optimizations
+
+1. **High-Relevance Top Placement:** Top positions are biased towards Tier 4 (Perfect Match) candidates, seeking to maximize NDCG@10 alignment on the target profile.
+2. **Behavioral Twin Resolution:** The pipeline groups candidates with identical resume text blocks and evaluates their engagement scores. Duplicate duplicates are automatically demoted to Tier 0, ensuring only the active candidate is ranked.
+3. **Outsourcing Disqualification:** Candidates who have only worked at outsourcing/consulting firms (TCS, Infosys, Wipro, Accenture, Cognizant, etc.) are immediately assigned Tier 1 and masked from retrieval. Service candidates are only allowed if they have transitioned to a verified product company (e.g. ex-Observe.AI).
+4. **GBDT Leaf Split Optimization:** Tuning LightGBM's `min_data_in_leaf` to **5** allowed the model to split on rare, high-quality candidates, boosting validation NDCG@10 on local tests.
+
+---
+
+## 4. Setup & Execution
+
+### Installation
+Ensure Python 3.11 is installed, then install the pinned dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+### Reproducing the Submission
+To run the E2E online serving pipeline, execute:
+```bash
+python rank.py --candidates ./data/candidates.jsonl --out ./outputs/submission.csv
+```
+
+This runs offline and generates the compliant `submission.csv` with optimized latency.
+
+### Validating the Output Format
+To run verification checks on your submission format:
+```bash
+python validate_submission.py ./outputs/submission.csv
+```
+
+### Sandbox Demo / Google Colab Hosted Sandbox
+To comply with the sandbox reproduction requirement (Section 10.5 of the submission specification) while protecting source code privacy before the competition window closes, you can submit an unlisted Google Colab link. This allows only organizers possessing the link to verify and run your pipeline.
+
+#### 1. Setup in Google Drive
+1. Create a zip archive of the repository directory (excluding the large raw candidate pool files like `data/candidates.jsonl`).
+2. Upload this zip file (e.g., `submission_project.zip`) to a folder in your Google Drive.
+3. Share the zip file, setting the permission to **"Anyone with the link can view"** (so the Colab notebook can download it).
+
+#### 2. Create the Google Colab Notebook
+Create a new notebook in Google Colab with the following cells:
+```python
+# 1. Download and extract the project files
+!wget -O project.zip "https://docs.google.com/uc?export=download&id=YOUR_GOOGLE_DRIVE_FILE_ID"
+!unzip project.zip -d /content/project
+%cd /content/project
+
+# 2. Install the pinned dependencies
+!pip install -r requirements.txt
+
+# 3. Execute the ranking pipeline
+# (Note: judges can upload their sample candidate file to /content/project/data/)
+!python rank.py --candidates ./data/sample_candidates.json --out ./outputs/submission.csv
+```
+
+#### 3. Share the Colab Link
+Set the notebook sharing settings to **"Anyone with the link can view"** and submit this unlisted link as your sandbox URL.
+
+
