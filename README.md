@@ -153,10 +153,11 @@ Create a new notebook in Google Colab with the following cells:
 
 # 3. Execute the ranking pipeline
 # (Note: judges can upload their sample candidate file to /content/project/data/)
-!python rank.py --candidates ./data/sample_candidates.json --out ./outputs/submission.csv
+!python rank.py --candidates ./data/candidates.jsonl --out ./outputs/submission.csv
 ```
 
 #### 3. Share the Colab Link
 Set the notebook sharing settings to **"Anyone with the link can view"** and submit this unlisted link as your sandbox URL.
+
 
 

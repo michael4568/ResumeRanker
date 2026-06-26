@@ -9,7 +9,7 @@ CANDIDATES_JSONL_PATH = PROJECT_ROOT / 'data' / 'candidates.jsonl'
 TOP_100_SUMMARY_PATH = PROJECT_ROOT / 'outputs' / 'top_100_summary.json'
 
 
-def load_candidate_details(candidate_ids: list[str]) -> dict[str, dict]:
+def load_candidate_details(candidate_ids: list[str], jsonl_path: Path = None) -> dict[str, dict]:
     """Load candidate profile details."""
     needed_ids = set(candidate_ids)
     details_map = {}
@@ -17,10 +17,13 @@ def load_candidate_details(candidate_ids: list[str]) -> dict[str, dict]:
     # ── Try top_100_summary.json first (fast, small file) ──
     # [DISABLED] We now read directly from candidates.jsonl to get all Redrob signals
 
+    if jsonl_path is None:
+        jsonl_path = CANDIDATES_JSONL_PATH
+
     # ── Fill gaps from candidates.jsonl ──
-    if len(details_map) < len(needed_ids) and CANDIDATES_JSONL_PATH.exists():
+    if len(details_map) < len(needed_ids) and jsonl_path.exists():
         try:
-            with open(CANDIDATES_JSONL_PATH, 'r', encoding='utf-8') as f:
+            with open(jsonl_path, 'r', encoding='utf-8') as f:
                 for line in f:
                     cand = json.loads(line)
                     cid = cand['candidate_id']
@@ -39,7 +42,7 @@ def load_candidate_details(candidate_ids: list[str]) -> dict[str, dict]:
                             'signals': signals
                         }
         except Exception as e:
-            print(f'[WARN] Error reading candidates.jsonl: {e}')
+            print(f'[WARN] Error reading candidates file: {e}')
 
     # ── Placeholder for any missing candidates ──
     for cid in candidate_ids:
@@ -344,13 +347,13 @@ def clean_sentence_format(text: str) -> str:
     return text[:sentence_ends[-1] + 1].strip()
 
 
-def generate_reasonings(candidate_ids: list[str]) -> dict[str, str]:
+def generate_reasonings(candidate_ids: list[str], jsonl_path: Path = None) -> dict[str, str]:
     """
     Generate factual reasonings for candidate ids.
     """
     t0 = time.time()
     id_to_rank = {cid: rank for rank, cid in enumerate(candidate_ids, 1)}
-    details_map = load_candidate_details(candidate_ids)
+    details_map = load_candidate_details(candidate_ids, jsonl_path)
 
     reasonings = {}
 

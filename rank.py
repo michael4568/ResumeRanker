@@ -76,7 +76,7 @@ def main():
     try:
         t0 = time.time()
         top_100_ids = [cid for cid, _, _, _ in final_rankings[:100]]
-        reasonings = generate_reasonings(top_100_ids)
+        reasonings = generate_reasonings(top_100_ids, jsonl_path=Path(args.candidates))
         t_reasoning = time.time() - t0
     except Exception as e:
         print(f"[WARN] Stage 4 reasoning generation failed: {e}. Continuing without reasoning.")
