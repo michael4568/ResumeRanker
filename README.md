@@ -9,7 +9,7 @@ Our solution is a **10-Layer AI Ranking Pipeline** that combines fast semantic r
 To reproduce our final submission CSV from the candidates file, run the following single command. This ranking step completes in **under 70 seconds** on a standard CPU (well within the 5-minute limit):
 
 ```bash
-python rank.py --candidates data/candidates.jsonl --out outputs/rank_output.csv
+python rank.py --candidates ./candidates.jsonl --out ./submission.csv
 ```
 
 ### Setup Instructions

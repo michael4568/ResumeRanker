@@ -1,0 +1,7 @@
+team_id: "TEAM_XXXX"
+team_name: "Redrob Challengers"
+sandbox_url: "https://huggingface.co/spaces/username/ResumeRanker"
+ai_tools_used:
+  - tool_name: "Claude/ChatGPT"
+    purpose: "Brainstorming architecture and debugging pipeline code"
+precomputation_steps: "Yes, embedding generation and GBDT training are run offline."
