@@ -1,0 +1,9 @@
+sentence-transformers
+faiss-cpu
+lightgbm
+pandas
+numpy
+spacy
+scikit-learn
+pyarrow
+torch

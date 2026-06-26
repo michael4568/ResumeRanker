@@ -2,6 +2,7 @@ import os
 import sys
 import argparse
 import time
+T_ABSOLUTE_START = time.time()
 from pathlib import Path
 import pandas as pd
 
@@ -12,10 +13,12 @@ try:
     from src.layer7_retrieve import retrieve_candidates
     from src.layer8_score import score_candidates
     from src.layer9_rerank import rerank_candidates
+    from src.layer10_reason import generate_reasonings
 except ImportError:
     from layer7_retrieve import retrieve_candidates
     from layer8_score import score_candidates
     from layer9_rerank import rerank_candidates
+    from layer10_reason import generate_reasonings
 
 
 def main():
@@ -34,7 +37,6 @@ def main():
     print("\n--- [STAGE 1] Semantic Retrieval & Dealbreaker Filtering ---")
     try:
         t0 = time.time()
-        # Retrieve top 2000 survivors (filtering Tier 0 and Tier 1 candidates)
         survivors = retrieve_candidates(top_k=2000)
         t_retrieval = time.time() - t0
     except Exception as e:
@@ -49,7 +51,6 @@ def main():
     try:
         t0 = time.time()
         survivor_ids = [cid for cid, _ in survivors]
-        # Score the survivors using the trained LightGBM LambdaMART ranker
         gbdt_ranked = score_candidates(survivor_ids, top_n=1000)
         t_scoring = time.time() - t0
     except Exception as e:
@@ -63,7 +64,6 @@ def main():
     print("\n--- [STAGE 3] Cross-Encoder Re-ranking & Rank Fusion ---")
     try:
         t0 = time.time()
-        # Run precision re-ranking using all-MiniLM-L6-v2 semantic similarity & Rank Fusion
         final_rankings, details = rerank_candidates(
             gbdt_ranked, k=60, w_gbdt=0.8, w_semantic=0.2, jsonl_path=Path(args.candidates)
         )
@@ -72,9 +72,16 @@ def main():
         print(f"[ERROR] Stage 3 Cross-Encoder re-ranking failed: {e}", file=sys.stderr)
         sys.exit(1)
 
-    print("\n--- [STAGE 4] Matching Reason Generation (SKIPPED) ---")
-    reasonings = {}
-    t_reasoning = 0.0
+    print("\n--- [STAGE 4] Factual Reason Generation ---")
+    try:
+        t0 = time.time()
+        top_100_ids = [cid for cid, _, _, _ in final_rankings[:100]]
+        reasonings = generate_reasonings(top_100_ids)
+        t_reasoning = time.time() - t0
+    except Exception as e:
+        print(f"[WARN] Stage 4 reasoning generation failed: {e}. Continuing without reasoning.")
+        reasonings = {}
+        t_reasoning = 0.0
 
     print("\n--- [STAGE 5] Saving Final Ranked Output ---")
     try:
@@ -107,11 +114,13 @@ def main():
         print(f"[ERROR] Output saving failed: {e}", file=sys.stderr)
         sys.exit(1)
 
-    t_total = time.time() - t_start
+    t_total = time.time() - T_ABSOLUTE_START
+    t_imports = t_start - T_ABSOLUTE_START
 
     print("\n" + "=" * 60)
     print(" Online Query Serving Pipeline Latency Profile:")
     print("=" * 60)
+    print(f" Model Loading & Imports  : {t_imports:6.3f}s ({t_imports/t_total*100:5.1f}%)")
     print(f" Layer 7 (FAISS + Filter) : {t_retrieval:6.3f}s ({t_retrieval/t_total*100:5.1f}%)")
     print(f" Layer 8 (GBDT Scoring)   : {t_scoring:6.3f}s ({t_scoring/t_total*100:5.1f}%)")
     print(f" Layer 9 (Cross-Encoder)  : {t_reranking:6.3f}s ({t_reranking/t_total*100:5.1f}%)")
