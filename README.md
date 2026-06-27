@@ -179,15 +179,16 @@ To comply with the sandbox reproduction requirement (Section 10.5 of the submiss
 #### 2. Create the Google Colab Notebook
 Created a new notebook in Google Colab with the following cells:
 ```python
-# 1. Download and extract the project files using gdown
-!gdown "https://drive.google.com/uc?id----" -O project.zip
+# 1. Download and extract
+!gdown "https://drive.google.com/uc?id=......" -O project.zip
 !unzip -o project.zip -d /content/project
-%cd /content/project
 
-# 2. Install the pinned dependencies
+# 2. Navigate to the actual code folder
+%cd /content/project/submission_clean_redrob
+
+# 3. Install and run
 !pip install -r requirements.txt
-
-# 3. Execute the ranking pipeline
 !python rank.py --candidates ./data/candidates.jsonl --out ./outputs/submission.csv
+
 ```
 
