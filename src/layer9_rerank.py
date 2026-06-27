@@ -7,8 +7,6 @@ import numpy as np
 os.environ['TRANSFORMERS_NO_TF'] = '1'
 os.environ['USE_TF'] = '0'
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
-os.environ['TRANSFORMERS_OFFLINE'] = '1'
-os.environ['HF_HUB_OFFLINE'] = '1'
 from sentence_transformers import SentenceTransformer, util
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RAW_CANDIDATES_PATH = PROJECT_ROOT / 'data' / 'candidates.jsonl'
@@ -57,16 +55,8 @@ def rerank_candidates(top_100_candidates: list[tuple[str, float]], k=60, w_gbdt=
     summaries, details = load_candidate_summaries_and_details(jsonl_path, candidate_ids)
     jd_query = construct_jd_query(PARSED_JD_PATH)
     print(f'[INFO] Using semantic similarity query: "{jd_query}"')
-    print(f'[INFO] Loading cached SentenceTransformer model: {MODEL_NAME} (Offline Mode)...')
-    try:
-        model = SentenceTransformer(MODEL_NAME)
-    except Exception as e:
-        print(f"[INFO] Local cache load failed: {e}. Downloading from Hugging Face Hub...", flush=True)
-        os.environ['TRANSFORMERS_OFFLINE'] = '0'
-        os.environ['HF_HUB_OFFLINE'] = '0'
-        model = SentenceTransformer(MODEL_NAME)
-        os.environ['TRANSFORMERS_OFFLINE'] = '1'
-        os.environ['HF_HUB_OFFLINE'] = '1'
+    print(f'[INFO] Loading SentenceTransformer model: {MODEL_NAME}...')
+    model = SentenceTransformer(MODEL_NAME)
     cids_ordered = []
     cand_texts = []
     for cid in candidate_ids:

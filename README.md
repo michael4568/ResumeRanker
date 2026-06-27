@@ -110,7 +110,44 @@ graph TD
 
 ---
 
-## 4. Setup & Execution
+
+## 4. Repository Structure
+
+```
+├── artifact/                  # Precomputed vector files & FAISS indexes
+│   ├── faiss.index            # FAISS index of candidate embeddings
+│   ├── candidate_embeddings.npy # Candidate BGE vector embeddings
+│   ├── candidate_ids.json     # Candidate ID mapping
+│   ├── jd_query_embedding.npy # Target JD query embedding
+│   └── ...
+├── artifacts/                 # Honeypot blacklist data
+│   └── honeypot_blacklist.json # Blacklisted candidate IDs (honeypots/anomalies)
+├── data/                      # Input dataset directory
+│   ├── candidates.jsonl       # Full candidate dataset (100K pool)
+│   └── job_description.docx   # Target Senior AI Engineer JD
+├── models/                    # Model storage directory
+│   └── lightgbm_model.txt     # Serialized LightGBM LambdaMART ranker
+├── outputs/                   # Serving outputs
+│   └── submission.csv         # Final ranked Top 100 candidate submission file
+├── parsed_outputs/            # Offline intermediate text parsings
+├── src/                       # Serve/Train/Feature modular layers
+│   ├── layer1_jd_embeddings.py # JD semantic encoding
+│   ├── layer2_candidate_embeddings.py # Resume profile vector encoding
+│   ├── layer3_features.py     # Feature engineering (40+ features)
+│   ├── layer4_anomaly_detection.py # IsolationForest and chronological honeypot check
+│   ├── layer5_train_ranker.py # GBDT trainer
+│   ├── layer7_retrieve.py     # FAISS vector search & dealbreaker filters
+│   ├── layer8_score.py        # LightGBM scoring
+│   ├── layer9_rerank.py       # all-MiniLM-L6-v2 reranking & RRF
+│   └── layer10_reason.py      # Factual reasoning generation engine
+├── rank.py                    # Main E2E Serving pipeline executable
+├── validate_submission.py     # Submission CSV verification script
+└── submission_metadata.yaml   # Portal verification metadata
+```
+
+---
+
+## 5. Setup & Execution
 
 ### Installation
 Ensure Python 3.11 is installed, then install the pinned dependencies:
@@ -136,23 +173,22 @@ python validate_submission.py ./outputs/submission.csv
 To comply with the sandbox reproduction requirement (Section 10.5 of the submission specification) while protecting source code privacy before the competition window closes, you can submit an unlisted Google Colab link. This allows only organizers possessing the link to verify and run your pipeline.
 
 #### 1. Setup in Google Drive
-1. Create a zip archive of the repository directory (excluding the large raw candidate pool files like `data/candidates.jsonl`).
+1. Create a zip archive of the repository directory.
 2. Upload this zip file (e.g., `submission_project.zip`) to a folder in your Google Drive.
 3. Share the zip file, setting the permission to **"Anyone with the link can view"** (so the Colab notebook can download it).
 
 #### 2. Create the Google Colab Notebook
 Create a new notebook in Google Colab with the following cells:
 ```python
-# 1. Download and extract the project files
-!wget -O project.zip "https://docs.google.com/uc?export=download&id=YOUR_GOOGLE_DRIVE_FILE_ID"
-!unzip project.zip -d /content/project
+# 1. Download and extract the project files using gdown
+!gdown "https://drive.google.com/uc?id=1zoeJJKCaeXSU6bUuixT5J4QxT1FIPa8_" -O project.zip
+!unzip -o project.zip -d /content/project
 %cd /content/project
 
 # 2. Install the pinned dependencies
 !pip install -r requirements.txt
 
 # 3. Execute the ranking pipeline
-# (Note: judges can upload their sample candidate file to /content/project/data/)
 !python rank.py --candidates ./data/candidates.jsonl --out ./outputs/submission.csv
 ```
 

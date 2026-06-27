@@ -1,7 +1,45 @@
-team_id: "TEAM_XXXX"
-team_name: "Redrob Challengers"
-sandbox_url: "https://huggingface.co/spaces/username/ResumeRanker"
+team_name: "agentic alphas"
+
+primary_contact:
+  name: "Rashad Alam"
+  email: "rashadalam2004@gmail.com"
+  phone: "+91-7635028864"
+
+team_members:
+  - name: "Rashad Alam"
+    email: "rashadalam2004@gmail.com"
+  - name: "Sabnoor Fatima"
+    email: "sabnoor.fatima06@gmail.com"
+
+github_repo: "https://github.com/michael4568/ResumeRanker"
+
+sandbox_link: "https://colab.research.google.com/drive/1KZ1XDETtDznDHsqs-0v1tEdHAqUsYd1H?usp=sharing"
+
+reproduce_command: "python rank.py --candidates ./data/candidates.jsonl --out ./outputs/submission.csv"
+
+compute:
+  platform: "Windows 11 PC"
+  cpu_cores: 12
+  ram_gb: 16
+  python_version: "3.12.6"
+  os: "Windows 11 Build 26200"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: true
+  pre_computation_time_minutes: 30
+
 ai_tools_used:
-  - tool_name: "Claude/ChatGPT"
-    purpose: "Brainstorming architecture and debugging pipeline code"
-precomputation_steps: "Yes, embedding generation and GBDT training are run offline."
+  - "Gemini"
+
+ai_usage_summary: |
+  Used Gemini for architecture discussion,debugging, code review, refactoring, and making the codebase clean and readable. No candidate data was sent to any LLM APIs during inference.
+
+methodology_summary: |
+  A decoupled Learning-to-Rank (LTR) pipeline optimizing NDCG@10 for the Senior AI Engineer role. Offline phase encodes job descriptions and candidate resumes using BAAI/bge-base-en-v1.5 and registers profiles in a FAISS index, extracts 40+ multi-dimensional fit features, applies IsolationForest and logical timeline filters for adversarial honeypot defense, and trains a LightGBM LambdaMART ranker. Serving runs in under 5 minutes on CPU. It executes FAISS retrieval, dealbreaker filtering (outsourcing firms, active gap limits), LightGBM ranking on 40+ features, semantic reranking using all-MiniLM-L6-v2 combined via Reciprocal Rank Fusion, and a fact-grounded  reasoning engine.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
