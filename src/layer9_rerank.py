@@ -55,8 +55,14 @@ def rerank_candidates(top_100_candidates: list[tuple[str, float]], k=60, w_gbdt=
     summaries, details = load_candidate_summaries_and_details(jsonl_path, candidate_ids)
     jd_query = construct_jd_query(PARSED_JD_PATH)
     print(f'[INFO] Using semantic similarity query: "{jd_query}"')
-    print(f'[INFO] Loading SentenceTransformer model: {MODEL_NAME}...')
-    model = SentenceTransformer(MODEL_NAME)
+    # Load model locally if it exists (for offline sandbox safety), otherwise pull online
+    model_path = PROJECT_ROOT / 'models' / MODEL_NAME
+    if model_path.exists():
+        print(f'[INFO] Loading SentenceTransformer model locally from: {model_path}...')
+        model = SentenceTransformer(str(model_path))
+    else:
+        print(f'[INFO] Loading SentenceTransformer model from Hub: {MODEL_NAME}...')
+        model = SentenceTransformer(MODEL_NAME)
     cids_ordered = []
     cand_texts = []
     for cid in candidate_ids:

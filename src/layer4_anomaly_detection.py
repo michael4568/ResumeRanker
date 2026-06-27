@@ -1,47 +1,72 @@
+
+
 import json
 import time
 import sys
 from pathlib import Path
+
 import random
 import numpy as np
 from sklearn.ensemble import IsolationForest
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-RAW_CANDIDATES_PATH = PROJECT_ROOT / 'data' / 'candidates.jsonl'
-ARTIFACTS_DIR = PROJECT_ROOT / 'artifacts'
-BLACKLIST_PATH = ARTIFACTS_DIR / 'honeypot_blacklist.json'
-BLACKLIST_FULL_PATH = ARTIFACTS_DIR / 'honeypot_blacklisted_full.json'
-HONEYPOT_THRESHOLD = 0.4
+RAW_CANDIDATES_PATH = PROJECT_ROOT / "data" / "candidates.jsonl"
+ARTIFACTS_DIR = PROJECT_ROOT / "artifacts"
+BLACKLIST_PATH = ARTIFACTS_DIR / "honeypot_blacklist.json"
+BLACKLIST_FULL_PATH = ARTIFACTS_DIR / "honeypot_blacklisted_full.json"
+
+
+HONEYPOT_THRESHOLD = 0.40
 ISOLATION_FOREST_CONTAMINATION = 0.01
 ISOLATION_FOREST_RANDOM_STATE = 42
-MAX_TRAIN_ROWS = 200000
-PROGRESS_INTERVAL = 10000
-PROFICIENCY_MAP = {'beginner': 1, 'intermediate': 2, 'advanced': 3}
+MAX_TRAIN_ROWS = 200_000        # reservoir sample cap for IsolationForest training
+PROGRESS_INTERVAL = 10_000     # print a progress line every N candidates
+
+PROFICIENCY_MAP = {
+    "beginner": 1,
+    "intermediate": 2,
+    "advanced": 3,
+}
+
+
 
 def _get_skill_row(skill: dict, assessment_scores: dict) -> list:
-    prof_str = skill.get('proficiency', 'beginner')
+    """
+    Convert a single skill dict into a numeric feature row:
+    [proficiency_int, duration_months, endorsements, assessment_score]
+    """
+    prof_str = skill.get("proficiency", "beginner")
     prof_int = PROFICIENCY_MAP.get(prof_str, 1)
-    duration = float(skill.get('duration_months') or 0.0)
-    endorsements = float(skill.get('endorsements') or 0.0)
-    skill_name = skill.get('name', '')
+    duration = float(skill.get("duration_months") or 0.0)
+    endorsements = float(skill.get("endorsements") or 0.0)
+    skill_name = skill.get("name", "")
     assessment_score = float(assessment_scores.get(skill_name, -1.0))
     return [prof_int, duration, endorsements, assessment_score]
 
+
 def _compute_career_months(career_history: list) -> float:
+    """Sum duration_months across all jobs in career_history."""
     total = 0.0
     for job in career_history:
         if not isinstance(job, dict):
             continue
-        total += float(job.get('duration_months') or 0.0)
+        total += float(job.get("duration_months") or 0.0)
     return total
 
+
+
 def train_isolation_forest(jsonl_path: Path) -> IsolationForest:
-    print(f'[Phase 1] Streaming candidates to build skill matrix (reservoir cap={MAX_TRAIN_ROWS:,}) …')
+    
+    print(f"[Phase 1] Streaming candidates to build skill matrix (reservoir cap={MAX_TRAIN_ROWS:,}) …")
     t0 = time.perf_counter()
-    reservoir: list[list] = []
+
+    reservoir: list[list] = []  # fixed-size reservoir
     seen_rows = 0
     cand_count = 0
+
     rng = random.Random(ISOLATION_FOREST_RANDOM_STATE)
-    with open(jsonl_path, 'r', encoding='utf-8') as fh:
+
+    with open(jsonl_path, "r", encoding="utf-8") as fh:
         for line in fh:
             line = line.strip()
             if not line:
@@ -50,11 +75,18 @@ def train_isolation_forest(jsonl_path: Path) -> IsolationForest:
                 cand = json.loads(line)
             except json.JSONDecodeError:
                 continue
+
             cand_count += 1
             if cand_count % PROGRESS_INTERVAL == 0:
-                print(f'  [Phase 1] {cand_count:,} candidates scanned, {len(reservoir):,} rows in reservoir … ({time.perf_counter() - t0:.0f}s)', flush=True)
-            assessment_scores: dict = (cand.get('redrob_signals') or {}).get('skill_assessment_scores') or {}
-            skills = cand.get('skills') or []
+                print(f"  [Phase 1] {cand_count:,} candidates scanned, "
+                      f"{len(reservoir):,} rows in reservoir … "
+                      f"({time.perf_counter() - t0:.0f}s)", flush=True)
+
+            assessment_scores: dict = (
+                cand.get("redrob_signals") or {}
+            ).get("skill_assessment_scores") or {}
+
+            skills = cand.get("skills") or []
             for skill in skills:
                 if not isinstance(skill, dict):
                     continue
@@ -63,28 +95,44 @@ def train_isolation_forest(jsonl_path: Path) -> IsolationForest:
                 if len(reservoir) < MAX_TRAIN_ROWS:
                     reservoir.append(row)
                 else:
+                    # Reservoir sampling: replace a random slot
                     j = rng.randint(0, seen_rows - 1)
                     if j < MAX_TRAIN_ROWS:
                         reservoir[j] = row
+
     if not reservoir:
-        print('[WARN] No skill rows found – skipping IsolationForest.')
+        print("[WARN] No skill rows found – skipping IsolationForest.")
         return None
+
     X = np.array(reservoir, dtype=np.float32)
-    print(f'[Phase 1] Skill matrix: {X.shape}  |  total rows seen: {seen_rows:,}  |  elapsed: {time.perf_counter() - t0:.1f}s')
-    print('[Phase 1] Training IsolationForest (contamination=0.01) …', flush=True)
-    iso = IsolationForest(contamination=ISOLATION_FOREST_CONTAMINATION, random_state=ISOLATION_FOREST_RANDOM_STATE, n_estimators=100, n_jobs=-1)
+    print(f"[Phase 1] Skill matrix: {X.shape}  |  total rows seen: {seen_rows:,}  "
+          f"|  elapsed: {time.perf_counter() - t0:.1f}s")
+    print("[Phase 1] Training IsolationForest (contamination=0.01) …", flush=True)
+
+    iso = IsolationForest(
+        contamination=ISOLATION_FOREST_CONTAMINATION,
+        random_state=ISOLATION_FOREST_RANDOM_STATE,
+        n_estimators=100,
+        n_jobs=-1,
+    )
     iso.fit(X)
+
     elapsed = time.perf_counter() - t0
-    print(f'[Phase 1] Training complete in {elapsed:.2f}s')
+    print(f"[Phase 1] Training complete in {elapsed:.2f}s")
     return iso
 
+
 def score_candidates(jsonl_path: Path, iso_model) -> tuple[list[str], list[dict]]:
-    print('[Phase 2] Scoring candidates …', flush=True)
+  
+    print("[Phase 2] Scoring candidates …", flush=True)
     t0 = time.perf_counter()
+
     blacklisted_ids: list[str] = []
     blacklisted_full: list[dict] = []
+
     total_processed = 0
-    with open(jsonl_path, 'r', encoding='utf-8') as fh:
+
+    with open(jsonl_path, "r", encoding="utf-8") as fh:
         for line in fh:
             line = line.strip()
             if not line:
@@ -93,77 +141,108 @@ def score_candidates(jsonl_path: Path, iso_model) -> tuple[list[str], list[dict]
                 cand = json.loads(line)
             except json.JSONDecodeError:
                 continue
+
             total_processed += 1
             if total_processed % PROGRESS_INTERVAL == 0:
-                print(f'  [Phase 2] {total_processed:,} scored, {len(blacklisted_ids):,} blacklisted so far … ({time.perf_counter() - t0:.0f}s)', flush=True)
+                print(f"  [Phase 2] {total_processed:,} scored, "
+                      f"{len(blacklisted_ids):,} blacklisted so far … "
+                      f"({time.perf_counter() - t0:.0f}s)", flush=True)
             honeypot_score = 0.0
-            candidate_id: str = cand.get('candidate_id', 'UNKNOWN')
-            profile: dict = cand.get('profile') or {}
-            years_of_experience: float = float(profile.get('years_of_experience') or 0.0)
-            career_history: list = cand.get('career_history') or []
-            skills: list = cand.get('skills') or []
-            redrob_signals: dict = cand.get('redrob_signals') or {}
-            assessment_scores: dict = redrob_signals.get('skill_assessment_scores') or {}
+
+
+            candidate_id: str = cand.get("candidate_id", "UNKNOWN")
+            profile: dict = cand.get("profile") or {}
+            years_of_experience: float = float(profile.get("years_of_experience") or 0.0)
+            career_history: list = cand.get("career_history") or []
+            skills: list = cand.get("skills") or []
+            redrob_signals: dict = cand.get("redrob_signals") or {}
+            assessment_scores: dict = redrob_signals.get("skill_assessment_scores") or {}
+
+
             total_career_months: float = _compute_career_months(career_history)
             claimed_months: float = years_of_experience * 12.0
-            if total_career_months > claimed_months + 24.0:
-                honeypot_score += 0.3
+
+            if total_career_months > (claimed_months + 24.0):
+                honeypot_score += 0.30
+
             if years_of_experience > 3.0:
                 if total_career_months > 0:
                     actual_years = total_career_months / 12.0
                     if years_of_experience > 2.0 * actual_years:
-                        honeypot_score += 0.3
+                        honeypot_score += 0.30
                 else:
-                    honeypot_score += 0.3
-            advanced_count = sum((1 for s in skills if isinstance(s, dict) and s.get('proficiency') == 'advanced'))
-            if advanced_count >= 10 and (not assessment_scores):
+                    # Zero career history but positive claimed experience → fabrication
+                    honeypot_score += 0.30
+
+            advanced_count = sum(
+                1 for s in skills
+                if isinstance(s, dict) and s.get("proficiency") == "advanced"
+            )
+            if advanced_count >= 10 and not assessment_scores:
                 honeypot_score += 0.15
+
             if iso_model is not None and skills:
                 eligible_rows = []
                 for skill in skills:
                     if not isinstance(skill, dict):
                         continue
-                    prof_str = skill.get('proficiency', 'beginner')
+                    prof_str = skill.get("proficiency", "beginner")
                     prof_int = PROFICIENCY_MAP.get(prof_str, 1)
-                    if prof_int >= 2:
+                    if prof_int >= 2:  # intermediate or advanced only
                         eligible_rows.append(_get_skill_row(skill, assessment_scores))
+
                 if eligible_rows:
                     X_batch = np.array(eligible_rows, dtype=np.float32)
-                    predictions = iso_model.predict(X_batch)
+                    predictions = iso_model.predict(X_batch)  # single batched call
                     anomaly_count = int(np.sum(predictions == -1))
-                    skill_penalty = min(anomaly_count * 0.1, 0.3)
+                    skill_penalty = min(anomaly_count * 0.10, 0.30)  # <--- The fix
                     honeypot_score += skill_penalty
+
             if honeypot_score >= HONEYPOT_THRESHOLD:
                 blacklisted_ids.append(candidate_id)
-                cand['_honeypot_score'] = round(honeypot_score, 4)
+                # Attach computed score for transparency in the full dump
+                cand["_honeypot_score"] = round(honeypot_score, 4)
                 blacklisted_full.append(cand)
+
     elapsed = time.perf_counter() - t0
-    print(f'[Phase 2] Processed {total_processed:,} candidates in {elapsed:.2f}s')
-    return (blacklisted_ids, blacklisted_full)
+    print(f"[Phase 2] Processed {total_processed:,} candidates in {elapsed:.2f}s")
+    return blacklisted_ids, blacklisted_full
+
+
 
 def main():
-    print('=' * 65)
-    print(' Layer 4 – Honeypot Anomaly Detection & Blacklisting')
-    print(f' Input  : {RAW_CANDIDATES_PATH}')
-    print(f' Threshold : honeypot_score >= {HONEYPOT_THRESHOLD}')
-    print('=' * 65)
+    print("=" * 65)
+    print(" Layer 4 – Honeypot Anomaly Detection & Blacklisting")
+    print(f" Input  : {RAW_CANDIDATES_PATH}")
+    print(f" Threshold : honeypot_score >= {HONEYPOT_THRESHOLD}")
+    print("=" * 65)
+
     if not RAW_CANDIDATES_PATH.exists():
-        print(f'[ERROR] Input file not found: {RAW_CANDIDATES_PATH}', file=sys.stderr)
+        print(f"[ERROR] Input file not found: {RAW_CANDIDATES_PATH}", file=sys.stderr)
         sys.exit(1)
+
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+
     global_start = time.perf_counter()
+
     iso_model = train_isolation_forest(RAW_CANDIDATES_PATH)
+
     blacklisted_ids, blacklisted_full = score_candidates(RAW_CANDIDATES_PATH, iso_model)
-    with open(BLACKLIST_PATH, 'w', encoding='utf-8') as f:
+
+    with open(BLACKLIST_PATH, "w", encoding="utf-8") as f:
         json.dump(blacklisted_ids, f, indent=2)
-    print(f'[SAVE] {BLACKLIST_PATH}  ({len(blacklisted_ids)} IDs)')
-    with open(BLACKLIST_FULL_PATH, 'w', encoding='utf-8') as f:
+    print(f"[SAVE] {BLACKLIST_PATH}  ({len(blacklisted_ids)} IDs)")
+
+    with open(BLACKLIST_FULL_PATH, "w", encoding="utf-8") as f:
         json.dump(blacklisted_full, f, indent=2, ensure_ascii=False)
-    print(f'[SAVE] {BLACKLIST_FULL_PATH}  ({len(blacklisted_full)} full records)')
+    print(f"[SAVE] {BLACKLIST_FULL_PATH}  ({len(blacklisted_full)} full records)")
+
     total_elapsed = time.perf_counter() - global_start
-    print('=' * 65)
-    print(f' [DONE] Total elapsed     : {total_elapsed:.2f}s')
-    print(f' [DONE] Blacklisted count : {len(blacklisted_ids):,}')
-    print('=' * 65)
-if __name__ == '__main__':
+    print("=" * 65)
+    print(f" [DONE] Total elapsed     : {total_elapsed:.2f}s")
+    print(f" [DONE] Blacklisted count : {len(blacklisted_ids):,}")
+    print("=" * 65)
+
+
+if __name__ == "__main__":
     main()

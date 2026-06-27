@@ -1,4 +1,4 @@
-
+.venv/
 *.pdf
 *.docx
 improvements_summary.md
