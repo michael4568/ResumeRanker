@@ -1,28 +1,7 @@
-# Datasets and Outputs
-data/
-outputs/
-*.parquet
-*.jsonl
 
-# Documents and Helping Files
-*.docx
 *.pdf
-*.txt
-*.md
-!README.md
-parsed_outputs/
-signal_threshold_analysis.md
-submission.csv
-submission_spec.docx
-Revised Pipeline Architecture - Formatted.docx
-
-# Large pre-computed artifacts
-artifact/
-
-# Scratch folder and temp scripts
+*.docx
+improvements_summary.md
 scratch/
-
-# Python compiler caches
 __pycache__/
 *.pyc
-.pytest_cache/

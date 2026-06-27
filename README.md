@@ -93,10 +93,9 @@ graph TD
 
 #### Layer 10: Fact-Grounded Reasoning Engine
 * **Purpose:** Generate high-fidelity, factual descriptions for manual review.
-* **Mechanism:** To ensure factual accuracy and prevent hallucinations, we use a structured **Factual Template Engine**:
-  * **Deterministic Phrasing:** Picks from 12 distinct template structures per rank bracket (Ranks 1–10, 11–40, 41–70, 71–100) using a deterministic hash seed (based on name + company). This provides natural phrasing and formatting while remaining completely grounded in the candidate's actual metadata.
+* **Mechanism:** To ensure factual accuracy and prevent hallucinations, we use a structured **Factual Engine**:
+  * **Deterministic Phrasing:** Picks from 12 distinct  structures per rank bracket (Ranks 1–10, 11–40, 41–70, 71–100) using a deterministic hash seed (based on name + company). This provides natural phrasing and formatting while remaining completely grounded in the candidate's actual metadata.
   * **Behavioral Signal Integration:** Dynamically extracts and appends recruiter response rate, response time, verified GitHub, and notice period highlights.
-  * **Two-Tiered Suppression Rule:** Negative flags (such as stale profile or long notice period) are suppressed for the top 15 candidates to present positive-only highlights, while candidates ranked 16–100 receive a transparent breakdown of both highlights and flags.
   * **Verification Guardrails:** Automatically cross-checks generated strings to verify YOE numbers, confirm company name alignments, and validate sentence completion.
 
 ---
@@ -170,18 +169,18 @@ python validate_submission.py ./outputs/submission.csv
 ```
 
 ### Sandbox Demo / Google Colab Hosted Sandbox
-To comply with the sandbox reproduction requirement (Section 10.5 of the submission specification) while protecting source code privacy before the competition window closes, you can submit an unlisted Google Colab link. This allows only organizers possessing the link to verify and run your pipeline.
+To comply with the sandbox reproduction requirement (Section 10.5 of the submission specification) while protecting source code privacy before the competition window closes, we submitted an unlisted Google Colab link. 
 
 #### 1. Setup in Google Drive
-1. Create a zip archive of the repository directory.
-2. Upload this zip file (e.g., `submission_project.zip`) to a folder in your Google Drive.
-3. Share the zip file, setting the permission to **"Anyone with the link can view"** (so the Colab notebook can download it).
+1. Created a zip archive of the repository directory.
+2. Uploaded this zip file (e.g., `submission_project.zip`) to a folder in  Google Drive.
+
 
 #### 2. Create the Google Colab Notebook
-Create a new notebook in Google Colab with the following cells:
+Created a new notebook in Google Colab with the following cells:
 ```python
 # 1. Download and extract the project files using gdown
-!gdown "https://drive.google.com/uc?id=1zoeJJKCaeXSU6bUuixT5J4QxT1FIPa8_" -O project.zip
+!gdown "https://drive.google.com/uc?id----" -O project.zip
 !unzip -o project.zip -d /content/project
 %cd /content/project
 
@@ -192,5 +191,3 @@ Create a new notebook in Google Colab with the following cells:
 !python rank.py --candidates ./data/candidates.jsonl --out ./outputs/submission.csv
 ```
 
-#### 3. Share the Colab Link
-Set the notebook sharing settings to **"Anyone with the link can view"** and submit this unlisted link as your sandbox URL.
